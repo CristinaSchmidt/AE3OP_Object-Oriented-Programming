@@ -1,0 +1,31 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "AI Demo";
+}
+
+<form method="post" class="mt-4">
+    <div class="mb-3">
+        <label for="prompt" class="form-label">Describe the image</label>
+
+        <input id="prompt"
+               name="Prompt"
+               class="form-control"
+               placeholder="Example: a futuristic city skyline at sunset"
+               value="@Model.Prompt" />
+    </div>
+
+    <button type="submit" asp-page-handler="GenerateImage" class="btn btn-primary">
+        Generate image
+    </button>
+
+
+
+</form>
+
+<div class="mt-4">
+    <img src="@Model.GeneratedImageUrl"
+         alt="Generated image"
+         class="img-fluid border rounded"
+         style="max-height: 420px;" />
+</div>
